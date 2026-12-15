@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "Smart Mine Transportation & Fleet Logistics API",
+    "description": "Postman v2.1 test collection for REST API verification",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "authToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Setup First Admin",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/setup",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"mineadmin\",\n  \"fullName\": \"Chief Dispatch Admin\",\n  \"password\": \"MineOps2026!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"mineadmin\",\n  \"password\": \"MineOps2026!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Vehicles - List & Filter",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+        "url": "{{baseUrl}}/api/vehicles?status=Available"
+      }
+    },
+    {
+      "name": "4. Vehicles - Register Heavy Vehicle",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/vehicles",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"registrationNumber\": \"MINE-CAT-793F\",\n  \"vehicleType\": \"Ultra Haul Truck\",\n  \"loadCapacityTons\": 230,\n  \"driverName\": \"Ava Lindstrom\",\n  \"driverContact\": \"+1-555-0188\",\n  \"status\": \"Available\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Scheduling - Create Request & Auto-Allocate",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/requests",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceLocation\": \"Pit Sector South\",\n  \"destinationLocation\": \"Primary Crusher A\",\n  \"requiredLoadTons\": 175,\n  \"priority\": \"Urgent\",\n  \"requestedStart\": \"2026-12-15T09:00:00Z\",\n  \"requestedEnd\": \"2026-12-15T10:00:00Z\",\n  \"notes\": \"High priority crusher feed\",\n  \"autoAllocate\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Live Tracking - Fetch Simulated Telemetry",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+        "url": "{{baseUrl}}/api/tracking"
+      }
+    },
+    {
+      "name": "7. Conflicts - List Active Route Conflicts",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+        "url": "{{baseUrl}}/api/conflicts"
+      }
+    },
+    {
+      "name": "8. Analytics - Fleet Utilization Summary",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+        "url": "{{baseUrl}}/api/analytics"
+      }
+    }
+  ]
+}

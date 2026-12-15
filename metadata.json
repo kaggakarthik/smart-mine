@@ -1,0 +1,6 @@
+{
+  "name": "MineFleet Ops — Smart Mine Transportation & Logistics",
+  "description": "Real-time heavy vehicle logistics scheduling, route allocation, conflict detection, and fleet utilization management system for mining operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
